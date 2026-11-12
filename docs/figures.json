@@ -1,0 +1,26 @@
+{
+  "flow_has_accent_key": false,
+  "flow_stage_count": 12,
+  "flow_stage_titles": [
+    "Build a reference seed index",
+    "Sample seeds on both strands",
+    "Rank diagonal groups",
+    "Screen long-read windows",
+    "Chain long-read anchors",
+    "Extend short reads ungapped",
+    "Align short-read windows",
+    "Fill gaps between long anchors",
+    "Score inward mate pairs",
+    "Rescue weak mate placements",
+    "Set confidence and form SAM",
+    "Calibrate pairs and remap"
+  ],
+  "tool": "Seedweaver",
+  "category": "readmapping",
+  "ontology_task": "readmapping",
+  "feed_date": "2026-11-11",
+  "ontology_row_count": 48,
+  "tool_method_count": 16,
+  "ontology_outside_count": 0,
+  "ontology_alt": "Seedweaver ranks 14 of 21 in readmapping (Combined 81.3, SOTA baseline 83.5). It uses 16 ontology methods; 0 are outside the reference library."
+}
