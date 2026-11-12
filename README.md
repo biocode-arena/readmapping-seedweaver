@@ -22,12 +22,12 @@ Rank 14 of 21 in the readmapping Software Ranking, feed of 2026-11-11.
 
 *Figure 1. How Seedweaver works. Steps of the default run in the benchmark, summarised by an LLM from the benchmarked source, each anchored to code lines. Tags name the ontology slot.*
 
-A Python launcher reads the manifest and the FASTQ files and streams the reads to a C++ mapper, which builds a dense table over every 13-mer of the reference in memory.
-Short reads search both strands with sampled 17- or 19-mer seeds, group seed hits by diagonal, screen candidates by packed Hamming distance, and extend them with local affine-gap alignment, using an AVX2 anti-diagonal kernel when several loci compete.
-Pairs are joined by an insert-size model estimated from the first confident fragments, and a missing mate is rescued by a local search.
-MAPQ comes from the score margin over the best competing placement.
-Long reads place sampled seeds, chain them by dynamic programming with penalties for diagonal change and gap size, and fill gaps between anchors with banded affine alignment.
-Up to 12 chains are refined and MAPQ compares their alignment scores.
+- Search both strands of short reads with sampled 17- or 19-mer seeds
+- Screen short-read candidates by packed Hamming distance
+- Extend short-read candidates with local affine-gap alignment, using AVX2 anti-diagonal kernels when loci compete
+- Join pairs with an insert-size model estimated from the first confident fragments
+- Chain long-read seeds by dynamic programming with penalties for diagonal change and gap size
+- Refine up to 12 long-read chains with banded affine alignment between anchors
 
 ## Design compared with established tools
 
